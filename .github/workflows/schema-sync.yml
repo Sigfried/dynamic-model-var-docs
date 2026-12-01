@@ -24,6 +24,36 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # create-pull-request resets the PR branch to a fresh regeneration on
+      # every run where main is still behind upstream, i.e. every day until the
+      # PR merges, which would wipe fixes a maintainer pushed to it. So if the
+      # open PR's branch has any commit not committed by the bot, leave it
+      # alone. Bot commits are identified by committer, not author: on
+      # scheduled runs the author is the workflow's actor (a human). Only an
+      # *open* PR counts, so a merged-but-undeleted branch doesn't block syncs.
+      # If upstream moves while the PR is held, the run after it merges opens a
+      # new PR with the rest.
+      - name: Skip if a maintainer has pushed to the open sync PR
+        id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: schema-sync/upstream-update
+          BOT: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          open=$(gh pr list --head "$BRANCH" --state open --json number --jq length)
+          if [ "$open" = "0" ]; then
+            echo "edited=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git fetch -q --unshallow origin main
+          git fetch -q origin "$BRANCH"
+          others=$(git log --format='%ce' "origin/main..origin/$BRANCH" | grep -vxF "$BOT" || true)
+          if [ -n "$others" ]; then
+            echo "edited=true" >> "$GITHUB_OUTPUT"
+            echo "Open sync PR has maintainer commits; not touching it until it merges."
+          else
+            echo "edited=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Install uv
         uses: astral-sh/setup-uv@v5
 
@@ -35,6 +65,7 @@ jobs:
         run: uv sync
 
       - name: Check upstream for updates
+        if: steps.guard.outputs.edited != 'true'
         id: check
         working-directory: scripts
         run: |
