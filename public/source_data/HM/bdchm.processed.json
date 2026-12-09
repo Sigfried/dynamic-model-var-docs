@@ -433,14 +433,14 @@
           "id": "items-Questionnaire"
         },
         {
-          "id": "identity"
+          "id": "identity-Questionnaire"
         },
         {
           "id": "id-Questionnaire",
           "inherited_from": "Entity"
         }
       ],
-      "description": "A Questionnaire is an organized collection of questions intended to solicit information from patients, providers or other individuals involved in the healthcare domain. They may be simple flat lists of questions or can be hierarchically organized in groups and sub-groups, each containing questions. The Questionnaire defines the questions to be asked, how they are ordered and grouped, any intervening instructional text and what the constraints are on the allowed answers. The results of a Questionnaire can be communicated using the QuestionnaireResponse. (FHIR)"
+      "description": "A Questionnaire is an organized collection of questions intended to solicit information from patients, providers or other individuals involved in the healthcare domain. They may be simple flat lists of questions or can be hierarchically organized in groups and sub-groups, each containing questions. The Questionnaire defines the questions to be asked, how they are ordered and grouped, any intervening instructional text and what the constraints are on the allowed answers. The results of a Questionnaire can be communicated using the QuestionnaireResponse. (FHIR) A Questionnaire is not tied to a Participant; a published instrument such as the CES-D is defined once and shared by every study and QuestionnaireResponse that uses it."
     },
     "QuestionnaireItem": {
       "id": "QuestionnaireItem",
@@ -477,6 +477,9 @@
       "abstract": false,
       "slots": [
         {
+          "id": "has_questionnaire"
+        },
+        {
           "id": "age_at_response"
         },
         {
@@ -495,7 +498,7 @@
     "QuestionnaireResponseItem": {
       "id": "QuestionnaireResponseItem",
       "name": "QuestionnaireResponseItem",
-      "parent": "Entity",
+      "parent": null,
       "abstract": false,
       "slots": [
         {
@@ -503,10 +506,6 @@
         },
         {
           "id": "response_value"
-        },
-        {
-          "id": "id-QuestionnaireResponseItem",
-          "inherited_from": "Entity"
         }
       ],
       "description": "QuestionnaireResponseItem provides a complete or partial list of answers to a set of questions filled when responding to a questionnaire. (FHIR)"
@@ -514,7 +513,7 @@
     "QuestionnaireResponseValue": {
       "id": "QuestionnaireResponseValue",
       "name": "QuestionnaireResponseValue",
-      "parent": "Entity",
+      "parent": null,
       "abstract": true,
       "slots": [
         {
@@ -522,10 +521,6 @@
         },
         {
           "id": "value-QuestionnaireResponseValue"
-        },
-        {
-          "id": "id-QuestionnaireResponseValue",
-          "inherited_from": "Entity"
         }
       ],
       "description": "Single-valued answer to the question. (FHIR)"
@@ -543,10 +538,6 @@
         {
           "id": "code_concept",
           "inherited_from": "QuestionnaireResponseValue"
-        },
-        {
-          "id": "id-QuestionnaireResponseValueDecimal",
-          "inherited_from": "Entity"
         }
       ],
       "description": "Single-valued decimal answer to the question"
@@ -564,10 +555,6 @@
         {
           "id": "code_concept",
           "inherited_from": "QuestionnaireResponseValue"
-        },
-        {
-          "id": "id-QuestionnaireResponseValueBoolean",
-          "inherited_from": "Entity"
         }
       ],
       "description": "Single-valued boolean answer to the question"
@@ -585,10 +572,6 @@
         {
           "id": "code_concept",
           "inherited_from": "QuestionnaireResponseValue"
-        },
-        {
-          "id": "id-QuestionnaireResponseValueInteger",
-          "inherited_from": "Entity"
         }
       ],
       "description": "Single-valued integer answer to the question"
@@ -606,10 +589,6 @@
         {
           "id": "code_concept",
           "inherited_from": "QuestionnaireResponseValue"
-        },
-        {
-          "id": "id-QuestionnaireResponseValueTimePoint",
-          "inherited_from": "Entity"
         }
       ],
       "description": "Single-valued TimePoint answer to the question"
@@ -627,10 +606,6 @@
         {
           "id": "code_concept",
           "inherited_from": "QuestionnaireResponseValue"
-        },
-        {
-          "id": "id-QuestionnaireResponseValueString",
-          "inherited_from": "Entity"
         }
       ],
       "description": "Single-valued string answer to the question"
@@ -958,6 +933,10 @@
         },
         {
           "id": "context",
+          "inherited_from": "Observation"
+        },
+        {
+          "id": "associated_artifact",
           "inherited_from": "Observation"
         },
         {
@@ -1360,6 +1339,10 @@
           "inherited_from": "Observation"
         },
         {
+          "id": "associated_artifact",
+          "inherited_from": "Observation"
+        },
+        {
           "id": "id-SpecimenQualityObservation",
           "inherited_from": "Entity"
         }
@@ -1422,6 +1405,10 @@
         },
         {
           "id": "context",
+          "inherited_from": "Observation"
+        },
+        {
+          "id": "associated_artifact",
           "inherited_from": "Observation"
         },
         {
@@ -1685,6 +1672,9 @@
           "id": "context"
         },
         {
+          "id": "associated_artifact"
+        },
+        {
           "id": "associated_visit-Observation"
         },
         {
@@ -1755,9 +1745,6 @@
           "inherited_from": "Observation"
         },
         {
-          "id": "associated_artifact"
-        },
-        {
           "id": "body_site"
         },
         {
@@ -1818,6 +1805,10 @@
         },
         {
           "id": "context",
+          "inherited_from": "Observation"
+        },
+        {
+          "id": "associated_artifact",
           "inherited_from": "Observation"
         },
         {
@@ -1927,6 +1918,10 @@
         },
         {
           "id": "context",
+          "inherited_from": "Observation"
+        },
+        {
+          "id": "associated_artifact",
           "inherited_from": "Observation"
         },
         {
@@ -2650,10 +2645,23 @@
       "id": "items-Questionnaire",
       "name": "items",
       "range": "QuestionnaireItem",
-      "description": "A collection of QuestionnaireItem objects which encapsulate the question being asked.",
+      "description": "A collection of QuestionnaireItem objects which encapsulate the question being asked. The items are nested in the Questionnaire and keep their own ids, so a QuestionnaireResponseItem can refer to the question it answers.",
       "required": true,
       "multivalued": true,
+      "inlined_as_list": true,
       "alias": "items"
+    },
+    "identity-Questionnaire": {
+      "id": "identity-Questionnaire",
+      "name": "identity",
+      "overrides": "identity",
+      "range": "uriorcurie",
+      "description": "Standard identifiers for the instrument, such as a LOINC panel code for a published questionnaire. Leave empty for study-specific questionnaires that have no external identifier.",
+      "multivalued": true,
+      "slot_uri": "schema:identifier",
+      "alias": "identity",
+      "global": true,
+      "slot_url": "http://schema.org/identifier"
     },
     "id-Questionnaire": {
       "id": "id-Questionnaire",
@@ -2711,6 +2719,14 @@
       "global": true,
       "slot_url": "http://schema.org/identifier"
     },
+    "has_questionnaire": {
+      "id": "has_questionnaire",
+      "name": "has_questionnaire",
+      "range": "Questionnaire",
+      "description": "A reference to the Questionnaire that this QuestionnaireResponse answers. One Questionnaire serves every response to that instrument, whichever of its questions a participant was asked.",
+      "required": true,
+      "alias": "has_questionnaire"
+    },
     "age_at_response": {
       "id": "age_at_response",
       "name": "age_at_response",
@@ -2727,9 +2743,10 @@
       "id": "items-QuestionnaireResponse",
       "name": "items",
       "range": "QuestionnaireResponseItem",
-      "description": "A collection of QuestionnaireResponseItem objects which encapsulate the question being asked and the response.",
-      "required": true,
+      "description": "A collection of QuestionnaireResponseItem objects which encapsulate the question being asked and the response. Holds only the questions this participant answered, so a response need not cover every item of its Questionnaire (skipped or conditional questions are simply absent). May be empty when only a score derived from the response is available.",
+      "required": false,
       "multivalued": true,
+      "inlined_as_list": true,
       "alias": "items"
     },
     "associated_visit-QuestionnaireResponse": {
@@ -2768,19 +2785,8 @@
       "range": "QuestionnaireResponseValue",
       "description": "The value captured for this questionnaire response item.",
       "required": true,
+      "inlined": true,
       "alias": "response_value"
-    },
-    "id-QuestionnaireResponseItem": {
-      "id": "id-QuestionnaireResponseItem",
-      "name": "id",
-      "range": "uriorcurie",
-      "description": "The 'logical' identifier of the entity within the system of record.  The simple value of this attribute stands for an identifier of this data object within the system, it can be used as a reference from other objects within the same system (i.e. primary and foreign keys), and it should be unique per type of object. The same data object copied to a different system will likely have a different \"id\" in the new system since \"id\" values are system specific and do not represent persistent business identifiers. Business identifiers are assigned outside the information system and are captured in the \"identifier\" field. The \"id\" field is more likely to be a serially or randomly generated value that is assigned to the data object as it is created in a system.",
-      "required": true,
-      "identifier": true,
-      "slot_uri": "schema:identifier",
-      "alias": "id",
-      "global": true,
-      "slot_url": "http://schema.org/identifier"
     },
     "code_concept": {
       "id": "code_concept",
@@ -2800,18 +2806,6 @@
       "alias": "value",
       "global": true
     },
-    "id-QuestionnaireResponseValue": {
-      "id": "id-QuestionnaireResponseValue",
-      "name": "id",
-      "range": "uriorcurie",
-      "description": "The 'logical' identifier of the entity within the system of record.  The simple value of this attribute stands for an identifier of this data object within the system, it can be used as a reference from other objects within the same system (i.e. primary and foreign keys), and it should be unique per type of object. The same data object copied to a different system will likely have a different \"id\" in the new system since \"id\" values are system specific and do not represent persistent business identifiers. Business identifiers are assigned outside the information system and are captured in the \"identifier\" field. The \"id\" field is more likely to be a serially or randomly generated value that is assigned to the data object as it is created in a system.",
-      "required": true,
-      "identifier": true,
-      "slot_uri": "schema:identifier",
-      "alias": "id",
-      "global": true,
-      "slot_url": "http://schema.org/identifier"
-    },
     "value-QuestionnaireResponseValueDecimal": {
       "id": "value-QuestionnaireResponseValueDecimal",
       "name": "value",
@@ -2821,18 +2815,6 @@
       "required": true,
       "alias": "value",
       "global": true
-    },
-    "id-QuestionnaireResponseValueDecimal": {
-      "id": "id-QuestionnaireResponseValueDecimal",
-      "name": "id",
-      "range": "uriorcurie",
-      "description": "The 'logical' identifier of the entity within the system of record.  The simple value of this attribute stands for an identifier of this data object within the system, it can be used as a reference from other objects within the same system (i.e. primary and foreign keys), and it should be unique per type of object. The same data object copied to a different system will likely have a different \"id\" in the new system since \"id\" values are system specific and do not represent persistent business identifiers. Business identifiers are assigned outside the information system and are captured in the \"identifier\" field. The \"id\" field is more likely to be a serially or randomly generated value that is assigned to the data object as it is created in a system.",
-      "required": true,
-      "identifier": true,
-      "slot_uri": "schema:identifier",
-      "alias": "id",
-      "global": true,
-      "slot_url": "http://schema.org/identifier"
     },
     "value-QuestionnaireResponseValueBoolean": {
       "id": "value-QuestionnaireResponseValueBoolean",
@@ -2844,18 +2826,6 @@
       "alias": "value",
       "global": true
     },
-    "id-QuestionnaireResponseValueBoolean": {
-      "id": "id-QuestionnaireResponseValueBoolean",
-      "name": "id",
-      "range": "uriorcurie",
-      "description": "The 'logical' identifier of the entity within the system of record.  The simple value of this attribute stands for an identifier of this data object within the system, it can be used as a reference from other objects within the same system (i.e. primary and foreign keys), and it should be unique per type of object. The same data object copied to a different system will likely have a different \"id\" in the new system since \"id\" values are system specific and do not represent persistent business identifiers. Business identifiers are assigned outside the information system and are captured in the \"identifier\" field. The \"id\" field is more likely to be a serially or randomly generated value that is assigned to the data object as it is created in a system.",
-      "required": true,
-      "identifier": true,
-      "slot_uri": "schema:identifier",
-      "alias": "id",
-      "global": true,
-      "slot_url": "http://schema.org/identifier"
-    },
     "value-QuestionnaireResponseValueInteger": {
       "id": "value-QuestionnaireResponseValueInteger",
       "name": "value",
@@ -2865,18 +2835,6 @@
       "required": true,
       "alias": "value",
       "global": true
-    },
-    "id-QuestionnaireResponseValueInteger": {
-      "id": "id-QuestionnaireResponseValueInteger",
-      "name": "id",
-      "range": "uriorcurie",
-      "description": "The 'logical' identifier of the entity within the system of record.  The simple value of this attribute stands for an identifier of this data object within the system, it can be used as a reference from other objects within the same system (i.e. primary and foreign keys), and it should be unique per type of object. The same data object copied to a different system will likely have a different \"id\" in the new system since \"id\" values are system specific and do not represent persistent business identifiers. Business identifiers are assigned outside the information system and are captured in the \"identifier\" field. The \"id\" field is more likely to be a serially or randomly generated value that is assigned to the data object as it is created in a system.",
-      "required": true,
-      "identifier": true,
-      "slot_uri": "schema:identifier",
-      "alias": "id",
-      "global": true,
-      "slot_url": "http://schema.org/identifier"
     },
     "value-QuestionnaireResponseValueTimePoint": {
       "id": "value-QuestionnaireResponseValueTimePoint",
@@ -2888,18 +2846,6 @@
       "alias": "value",
       "global": true
     },
-    "id-QuestionnaireResponseValueTimePoint": {
-      "id": "id-QuestionnaireResponseValueTimePoint",
-      "name": "id",
-      "range": "uriorcurie",
-      "description": "The 'logical' identifier of the entity within the system of record.  The simple value of this attribute stands for an identifier of this data object within the system, it can be used as a reference from other objects within the same system (i.e. primary and foreign keys), and it should be unique per type of object. The same data object copied to a different system will likely have a different \"id\" in the new system since \"id\" values are system specific and do not represent persistent business identifiers. Business identifiers are assigned outside the information system and are captured in the \"identifier\" field. The \"id\" field is more likely to be a serially or randomly generated value that is assigned to the data object as it is created in a system.",
-      "required": true,
-      "identifier": true,
-      "slot_uri": "schema:identifier",
-      "alias": "id",
-      "global": true,
-      "slot_url": "http://schema.org/identifier"
-    },
     "value-QuestionnaireResponseValueString": {
       "id": "value-QuestionnaireResponseValueString",
       "name": "value",
@@ -2909,18 +2855,6 @@
       "required": true,
       "alias": "value",
       "global": true
-    },
-    "id-QuestionnaireResponseValueString": {
-      "id": "id-QuestionnaireResponseValueString",
-      "name": "id",
-      "range": "uriorcurie",
-      "description": "The 'logical' identifier of the entity within the system of record.  The simple value of this attribute stands for an identifier of this data object within the system, it can be used as a reference from other objects within the same system (i.e. primary and foreign keys), and it should be unique per type of object. The same data object copied to a different system will likely have a different \"id\" in the new system since \"id\" values are system specific and do not represent persistent business identifiers. Business identifiers are assigned outside the information system and are captured in the \"identifier\" field. The \"id\" field is more likely to be a serially or randomly generated value that is assigned to the data object as it is created in a system.",
-      "required": true,
-      "identifier": true,
-      "slot_uri": "schema:identifier",
-      "alias": "id",
-      "global": true,
-      "slot_url": "http://schema.org/identifier"
     },
     "condition_concept": {
       "id": "condition_concept",
@@ -3565,6 +3499,103 @@
       "required": false,
       "multivalued": true,
       "alias": "context"
+    },
+    "associated_artifact": {
+      "id": "associated_artifact",
+      "name": "associated_artifact",
+      "range": "Entity",
+      "description": "A reference to the assay, file, or questionnaire response that was used in generating this observation.",
+      "required": false,
+      "alias": "associated_artifact",
+      "any_of": [
+        {
+          "extensions": {},
+          "annotations": {},
+          "alt_descriptions": {},
+          "todos": [],
+          "notes": [],
+          "comments": [],
+          "examples": [],
+          "in_subset": [],
+          "see_also": [],
+          "aliases": [],
+          "structured_aliases": {},
+          "mappings": [],
+          "exact_mappings": [],
+          "close_mappings": [],
+          "related_mappings": [],
+          "narrow_mappings": [],
+          "broad_mappings": [],
+          "contributors": [],
+          "categories": [],
+          "keywords": [],
+          "range": "Assay",
+          "bindings": [],
+          "equals_string_in": [],
+          "none_of": [],
+          "exactly_one_of": [],
+          "any_of": [],
+          "all_of": []
+        },
+        {
+          "extensions": {},
+          "annotations": {},
+          "alt_descriptions": {},
+          "todos": [],
+          "notes": [],
+          "comments": [],
+          "examples": [],
+          "in_subset": [],
+          "see_also": [],
+          "aliases": [],
+          "structured_aliases": {},
+          "mappings": [],
+          "exact_mappings": [],
+          "close_mappings": [],
+          "related_mappings": [],
+          "narrow_mappings": [],
+          "broad_mappings": [],
+          "contributors": [],
+          "categories": [],
+          "keywords": [],
+          "range": "File",
+          "bindings": [],
+          "equals_string_in": [],
+          "none_of": [],
+          "exactly_one_of": [],
+          "any_of": [],
+          "all_of": []
+        },
+        {
+          "extensions": {},
+          "annotations": {},
+          "alt_descriptions": {},
+          "todos": [],
+          "notes": [],
+          "comments": [],
+          "examples": [],
+          "in_subset": [],
+          "see_also": [],
+          "aliases": [],
+          "structured_aliases": {},
+          "mappings": [],
+          "exact_mappings": [],
+          "close_mappings": [],
+          "related_mappings": [],
+          "narrow_mappings": [],
+          "broad_mappings": [],
+          "contributors": [],
+          "categories": [],
+          "keywords": [],
+          "range": "QuestionnaireResponse",
+          "bindings": [],
+          "equals_string_in": [],
+          "none_of": [],
+          "exactly_one_of": [],
+          "any_of": [],
+          "all_of": []
+        }
+      ]
     },
     "id-DimensionalObservation": {
       "id": "id-DimensionalObservation",
@@ -5224,103 +5255,6 @@
         "This field holds the \"key\" in the core key-value pair comprised of the observation_type field and the relevant value(s) field."
       ],
       "alias": "observation_type"
-    },
-    "associated_artifact": {
-      "id": "associated_artifact",
-      "name": "associated_artifact",
-      "range": "Entity",
-      "description": "A reference to the assay, file, or questionnaire that was used in generating this observation.",
-      "required": false,
-      "alias": "associated_artifact",
-      "any_of": [
-        {
-          "extensions": {},
-          "annotations": {},
-          "alt_descriptions": {},
-          "todos": [],
-          "notes": [],
-          "comments": [],
-          "examples": [],
-          "in_subset": [],
-          "see_also": [],
-          "aliases": [],
-          "structured_aliases": {},
-          "mappings": [],
-          "exact_mappings": [],
-          "close_mappings": [],
-          "related_mappings": [],
-          "narrow_mappings": [],
-          "broad_mappings": [],
-          "contributors": [],
-          "categories": [],
-          "keywords": [],
-          "range": "Assay",
-          "bindings": [],
-          "equals_string_in": [],
-          "none_of": [],
-          "exactly_one_of": [],
-          "any_of": [],
-          "all_of": []
-        },
-        {
-          "extensions": {},
-          "annotations": {},
-          "alt_descriptions": {},
-          "todos": [],
-          "notes": [],
-          "comments": [],
-          "examples": [],
-          "in_subset": [],
-          "see_also": [],
-          "aliases": [],
-          "structured_aliases": {},
-          "mappings": [],
-          "exact_mappings": [],
-          "close_mappings": [],
-          "related_mappings": [],
-          "narrow_mappings": [],
-          "broad_mappings": [],
-          "contributors": [],
-          "categories": [],
-          "keywords": [],
-          "range": "File",
-          "bindings": [],
-          "equals_string_in": [],
-          "none_of": [],
-          "exactly_one_of": [],
-          "any_of": [],
-          "all_of": []
-        },
-        {
-          "extensions": {},
-          "annotations": {},
-          "alt_descriptions": {},
-          "todos": [],
-          "notes": [],
-          "comments": [],
-          "examples": [],
-          "in_subset": [],
-          "see_also": [],
-          "aliases": [],
-          "structured_aliases": {},
-          "mappings": [],
-          "exact_mappings": [],
-          "close_mappings": [],
-          "related_mappings": [],
-          "narrow_mappings": [],
-          "broad_mappings": [],
-          "contributors": [],
-          "categories": [],
-          "keywords": [],
-          "range": "QuestionnaireResponse",
-          "bindings": [],
-          "equals_string_in": [],
-          "none_of": [],
-          "exactly_one_of": [],
-          "any_of": [],
-          "all_of": []
-        }
-      ]
     },
     "body_site": {
       "id": "body_site",
@@ -28650,10 +28584,10 @@
           "keywords": [],
           "meaning_url": "https://athena.ohdsi.org/search-terms/terms/4184637"
         },
-        "OMOP:4284103": {
-          "text": "OMOP:4284103",
-          "description": "SNOMED icam | Lymphocyte antigen CD54",
-          "meaning": "OMOP:4284103",
+        "OBA:2100050": {
+          "text": "OBA:2100050",
+          "description": "ICAM-1 | amount of intercellular adhesion molecule 1 in blood | ",
+          "meaning": "OBA:2100050",
           "instantiates": [],
           "implements": [],
           "mixins": [],
@@ -28677,7 +28611,7 @@
           "contributors": [],
           "categories": [],
           "keywords": [],
-          "meaning_url": "https://athena.ohdsi.org/search-terms/terms/4284103"
+          "meaning_url": "http://purl.obolibrary.org/obo/OBA_2100050"
         },
         "OMOP:3001804": {
           "text": "OMOP:3001804",
@@ -31521,6 +31455,35 @@
           "keywords": [],
           "meaning_url": "https://athena.ohdsi.org/search-terms/terms/4020553"
         },
+        "CMO:0001324": {
+          "text": "CMO:0001324",
+          "description": "oxygen saturation | The amount of oxygen bound to hemoglobin in the blood expressed as a percentage of the maximal binding capacity.",
+          "meaning": "CMO:0001324",
+          "instantiates": [],
+          "implements": [],
+          "mixins": [],
+          "extensions": {},
+          "annotations": {},
+          "alt_descriptions": {},
+          "todos": [],
+          "notes": [],
+          "comments": [],
+          "examples": [],
+          "in_subset": [],
+          "see_also": [],
+          "aliases": [],
+          "structured_aliases": {},
+          "mappings": [],
+          "exact_mappings": [],
+          "close_mappings": [],
+          "related_mappings": [],
+          "narrow_mappings": [],
+          "broad_mappings": [],
+          "contributors": [],
+          "categories": [],
+          "keywords": [],
+          "meaning_url": "http://purl.obolibrary.org/obo/CMO_0001324"
+        },
         "OMOP:4302666": {
           "text": "OMOP:4302666",
           "description": "SNOMED Body temperature",
@@ -33666,6 +33629,35 @@
           "categories": [],
           "keywords": [],
           "meaning_url": "https://athena.ohdsi.org/search-terms/terms/3022096"
+        },
+        "OBA:2045390": {
+          "text": "OBA:2045390",
+          "description": "basophil percentage | Percentage of WBC that is basophils | basophil ratio",
+          "meaning": "OBA:2045390",
+          "instantiates": [],
+          "implements": [],
+          "mixins": [],
+          "extensions": {},
+          "annotations": {},
+          "alt_descriptions": {},
+          "todos": [],
+          "notes": [],
+          "comments": [],
+          "examples": [],
+          "in_subset": [],
+          "see_also": [],
+          "aliases": [],
+          "structured_aliases": {},
+          "mappings": [],
+          "exact_mappings": [],
+          "close_mappings": [],
+          "related_mappings": [],
+          "narrow_mappings": [],
+          "broad_mappings": [],
+          "contributors": [],
+          "categories": [],
+          "keywords": [],
+          "meaning_url": "http://purl.obolibrary.org/obo/OBA_2045390"
         },
         "OMOP:37057122": {
           "text": "OMOP:37057122",
